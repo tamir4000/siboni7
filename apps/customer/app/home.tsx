@@ -79,6 +79,14 @@ export default function Home() {
             <Link href="/scan" asChild>
               <Button label={t('home.scanCta')} onPress={() => undefined} />
             </Link>
+            <View style={styles.quickRow}>
+              <Link href="/inbox" asChild>
+                <Button label={t('home.inboxCta')} variant="secondary" onPress={() => undefined} />
+              </Link>
+              <Link href="/messages" asChild>
+                <Button label={t('home.messagesCta')} variant="secondary" onPress={() => undefined} />
+              </Link>
+            </View>
             <Text style={styles.sectionTitle}>{t('home.myClubs')}</Text>
           </View>
         }
@@ -160,5 +168,9 @@ const styles = StyleSheet.create({
     color: colors.textMuted,
     fontSize: fontSize.sm,
     textAlign: 'right',
+  },
+  quickRow: {
+    flexDirection: 'row-reverse',
+    gap: spacing.md,
   },
 });

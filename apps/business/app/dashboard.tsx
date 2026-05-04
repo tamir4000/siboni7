@@ -61,6 +61,9 @@ export default function Dashboard() {
         <Link href="/members" asChild>
           <Button label={t('dashboard.membersCta')} variant="secondary" onPress={() => undefined} />
         </Link>
+        <Link href="/messages" asChild>
+          <Button label={t('dashboard.messagesCta')} variant="secondary" onPress={() => undefined} />
+        </Link>
       </View>
     </Screen>
   );

@@ -1,16 +1,28 @@
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
-import { useLocalSearchParams } from 'expo-router';
-import type { ClubSummary, DashboardSummary, PointEvent } from '@siboni7/contracts';
-import { Card, Screen, TierBadge, colors, fontSize, spacing } from '@siboni7/ui';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import type { ChatThreadView, ClubSummary, DashboardSummary, PointEvent } from '@siboni7/contracts';
+import { Button, Card, Screen, TierBadge, colors, fontSize, spacing } from '@siboni7/ui';
 import { api } from '@/api/client';
 import { t } from '@/i18n';
 
 export default function ClubDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  const router = useRouter();
   const [club, setClub] = useState<ClubSummary | null>(null);
   const [events, setEvents] = useState<PointEvent[]>([]);
   const [loading, setLoading] = useState(true);
+  const [openingChat, setOpeningChat] = useState(false);
+
+  const openChat = async (businessId: string, businessName: string) => {
+    setOpeningChat(true);
+    try {
+      const res = await api.post<ChatThreadView>('/chat/threads', { businessId });
+      router.push({ pathname: '/chat/[threadId]', params: { threadId: res.data.id, name: businessName } });
+    } finally {
+      setOpeningChat(false);
+    }
+  };
 
   useEffect(() => {
     void (async () => {
@@ -61,6 +73,12 @@ export default function ClubDetail() {
                 <TierBadge tier={club.tier} size="md" />
               </View>
             </Card>
+            <Button
+              label={t('club.openChat')}
+              variant="secondary"
+              loading={openingChat}
+              onPress={() => openChat(club.businessId, club.businessName)}
+            />
             <Text style={styles.section}>{t('club.recentActivity')}</Text>
           </View>
         }

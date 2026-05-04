@@ -4,6 +4,7 @@
     "continue": "המשך",
     "back": "חזור",
     "save": "שמור",
+    "send": "שלח",
     "loading": "טוען...",
     "error": "אירעה שגיאה",
     "retry": "נסה שוב"
@@ -34,7 +35,8 @@
     "todayPoints": "נקודות היום",
     "totalPoints": "סך נקודות",
     "qrCta": "קוד הצטרפות (QR)",
-    "membersCta": "ניהול חברים"
+    "membersCta": "ניהול חברים",
+    "messagesCta": "הודעות"
   },
   "qr": {
     "title": "קוד QR להצטרפות",
@@ -51,6 +53,22 @@
     "awardPoints": "הוספת נקודות",
     "deductPoints": "הורדת נקודות",
     "reasonLabel": "סיבה (לא חובה)",
+    "reportCta": "דווח על לקוח",
     "submit": "שמור"
+  },
+  "messages": {
+    "title": "הודעות לקוחות",
+    "empty": "אין שיחות פתוחות"
+  },
+  "chat": {
+    "placeholder": "כתבו הודעה...",
+    "benefitTitle": "הטבה"
+  },
+  "report": {
+    "title": "דיווח על לקוח",
+    "severity": "רמת חומרה",
+    "reason": "סיבת הדיווח",
+    "notes": "פרטים נוספים (לא חובה)",
+    "submit": "שלח דיווח"
   }
 }

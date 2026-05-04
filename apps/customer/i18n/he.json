@@ -5,6 +5,7 @@
     "back": "חזור",
     "save": "שמור",
     "cancel": "ביטול",
+    "send": "שלח",
     "loading": "טוען...",
     "error": "אירעה שגיאה",
     "retry": "נסה שוב"
@@ -34,7 +35,9 @@
     "nextTier": "לדרגה הבאה",
     "myClubs": "המועדונים שלי",
     "noClubs": "עוד לא הצטרפת לאף מועדון",
-    "scanCta": "סריקת QR להצטרפות"
+    "scanCta": "סריקת QR להצטרפות",
+    "inboxCta": "תיבת התראות",
+    "messagesCta": "הודעות"
   },
   "scan": {
     "title": "סריקת קוד QR",
@@ -47,6 +50,22 @@
     "myPoints": "הנקודות שלי כאן",
     "tier": "דרגה",
     "recentActivity": "פעילות אחרונה",
-    "empty": "אין פעילות עדיין"
+    "empty": "אין פעילות עדיין",
+    "openChat": "שלח הודעה לעסק"
+  },
+  "inbox": {
+    "title": "התראות",
+    "empty": "אין התראות חדשות",
+    "markAllRead": "סמן הכל כנקרא"
+  },
+  "messages": {
+    "title": "הודעות",
+    "empty": "אין שיחות פתוחות",
+    "you": "אני"
+  },
+  "chat": {
+    "placeholder": "כתבו הודעה...",
+    "benefitTitle": "הטבה",
+    "benefitPoints": "+{points} נקודות"
   }
 }

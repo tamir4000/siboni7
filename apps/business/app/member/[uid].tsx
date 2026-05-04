@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, StyleSheet, Text, TextInput, View } from 'react-native';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { Link, useLocalSearchParams, useRouter } from 'expo-router';
 import type { BusinessSummary, MembershipSummary } from '@siboni7/contracts';
 import { Button, Card, Screen, TierBadge, colors, fontSize, radius, spacing } from '@siboni7/ui';
 import { api } from '@/api/client';
@@ -105,6 +105,17 @@ export default function MemberDetail() {
           />
         ))}
       </View>
+      {resolvedBusinessId && uid ? (
+        <Link
+          href={{
+            pathname: '/member/[uid]/report',
+            params: { uid, businessId: resolvedBusinessId },
+          }}
+          asChild
+        >
+          <Button label={t('memberDetail.reportCta')} variant="secondary" onPress={() => undefined} />
+        </Link>
+      ) : null}
     </Screen>
   );
 }

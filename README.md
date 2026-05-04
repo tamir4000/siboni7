@@ -61,12 +61,16 @@ pnpm --filter api test:e2e
 ```
 
 The e2e covers: register owner → fetch QR → register customer → join →
-award 150 points → dashboard reports `tier: 'silver'`.
+award 150 points → dashboard reports `tier: 'silver'` → customer opens chat
+thread → owner replies → owner sends a `BENEFIT` card → owner files a HIGH
+severity report → notifications feed reflects every event and `read-all`
+zeroes the unread count.
 
 ## What's intentionally **not** here yet
 
-EcoSystem radar, in-app chat (WebSocket), notifications feed + push,
-campaigns, brand builder, analytics dashboards, social-score recomputation,
-manual-add member UI, points-rules engine, member CSV/Excel export, 2FA,
-Apple/Google SSO, Premium upgrade, history banner, member negative reports.
+EcoSystem radar, realtime chat (WebSocket gateway on top of the REST chat
+module), real push delivery (APNs/FCM), campaigns, brand builder, analytics
+dashboards, social-score recomputation, manual-add member UI, points-rules
+engine, member CSV/Excel export, 2FA, Apple/Google SSO, Premium upgrade,
+history banner, manager email alerts on HIGH reports.
 See `apps/api/src/_deferred/README.md` for the deferred backlog.

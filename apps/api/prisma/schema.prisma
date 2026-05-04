@@ -12,33 +12,60 @@ enum Role {
   OWNER
 }
 
+enum ChatKind {
+  TEXT
+  BENEFIT
+}
+
+enum NotificationKind {
+  POINTS_AWARDED
+  TIER_UP
+  CHAT_MESSAGE
+  CAMPAIGN
+  REPORT_FILED
+  SYSTEM
+}
+
+enum ReportSeverity {
+  LOW
+  MEDIUM
+  HIGH
+}
+
 model User {
-  id              String       @id @default(cuid())
-  email           String       @unique
-  phone           String?      @unique
+  id              String           @id @default(cuid())
+  email           String           @unique
+  phone           String?          @unique
   passwordHash    String
   displayName     String
   avatarUrl       String?
-  role            Role         @default(CUSTOMER)
-  createdAt       DateTime     @default(now())
-  updatedAt       DateTime     @updatedAt
+  role            Role             @default(CUSTOMER)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
 
-  ownedBusinesses Business[]   @relation("BusinessOwner")
+  ownedBusinesses Business[]       @relation("BusinessOwner")
   memberships     Membership[]
   pointEvents     PointEvent[]
+  customerThreads ChatThread[]     @relation("CustomerThreads")
+  chatMessages    ChatMessage[]
+  notifications   Notification[]
+  pushTokens      PushToken[]
+  reportsAgainst  CustomerReport[] @relation("ReportsAgainstCustomer")
 }
 
 model Business {
-  id          String       @id @default(cuid())
+  id          String           @id @default(cuid())
   name        String
   ownerId     String
-  joinPayload String       @unique
-  createdAt   DateTime     @default(now())
-  updatedAt   DateTime     @updatedAt
+  joinPayload String           @unique
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
 
-  owner       User         @relation("BusinessOwner", fields: [ownerId], references: [id])
+  owner       User             @relation("BusinessOwner", fields: [ownerId], references: [id])
   members     Membership[]
   pointEvents PointEvent[]
+  threads     ChatThread[]
+  reports     CustomerReport[]
 
   @@index([ownerId])
 }
@@ -71,4 +98,81 @@ model PointEvent {
 
   @@index([userId, businessId])
   @@index([businessId, createdAt])
+}
+
+model ChatThread {
+  id            String        @id @default(cuid())
+  customerId    String
+  businessId    String
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  lastMessageAt DateTime?
+
+  customer      User          @relation("CustomerThreads", fields: [customerId], references: [id])
+  business      Business      @relation(fields: [businessId], references: [id])
+  messages      ChatMessage[]
+
+  @@unique([customerId, businessId])
+  @@index([businessId, lastMessageAt])
+}
+
+model ChatMessage {
+  id             String     @id @default(cuid())
+  threadId       String
+  senderId       String
+  body           String
+  kind           ChatKind   @default(TEXT)
+  payload        Json?
+  readByCustomer Boolean    @default(false)
+  readByOwner    Boolean    @default(false)
+  createdAt      DateTime   @default(now())
+
+  thread         ChatThread @relation(fields: [threadId], references: [id])
+  sender         User       @relation(fields: [senderId], references: [id])
+
+  @@index([threadId, createdAt])
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+  kind      NotificationKind
+  title     String
+  body      String
+  payload   Json?
+  readAt    DateTime?
+  createdAt DateTime         @default(now())
+
+  user      User             @relation(fields: [userId], references: [id])
+
+  @@index([userId, createdAt])
+}
+
+model PushToken {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  platform  String
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+}
+
+model CustomerReport {
+  id         String         @id @default(cuid())
+  businessId String
+  customerId String
+  reportedBy String
+  severity   ReportSeverity
+  reason     String
+  notes      String?
+  createdAt  DateTime       @default(now())
+
+  business   Business       @relation(fields: [businessId], references: [id])
+  customer   User           @relation("ReportsAgainstCustomer", fields: [customerId], references: [id])
+
+  @@index([businessId, createdAt])
+  @@index([customerId])
 }

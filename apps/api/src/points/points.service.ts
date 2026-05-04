@@ -12,10 +12,14 @@ import {
   type PointEvent as PointEventDto,
 } from '@siboni7/contracts';
 import { PrismaService } from '../prisma/prisma.service';
+import { NotificationsService } from '../notifications/notifications.service';
 
 @Injectable()
 export class PointsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly notifications: NotificationsService,
+  ) {}
 
   async award(
     businessId: string,
@@ -35,7 +39,11 @@ export class PointsService {
     });
     if (!membership) throw new NotFoundException('user is not a member of this business');
 
-    const newTotal = Math.max(0, membership.totalPoints + delta);
+    const previousTotal = membership.totalPoints;
+    const newTotal = Math.max(0, previousTotal + delta);
+    const previousTier = tierFor(previousTotal).id;
+    const newTier = tierFor(newTotal).id;
+
     const [, updated] = await this.prisma.$transaction([
       this.prisma.pointEvent.create({
         data: {
@@ -52,9 +60,29 @@ export class PointsService {
       }),
     ]);
 
+    await this.notifications.create({
+      userId: targetUserId,
+      kind: 'POINTS_AWARDED',
+      title: business.name,
+      body:
+        delta > 0
+          ? `+${delta} נקודות${reason ? ` · ${reason}` : ''}`
+          : `${delta} נקודות${reason ? ` · ${reason}` : ''}`,
+      payload: { businessId, delta, reason: reason ?? null },
+    });
+    if (newTier !== previousTier && newTotal > previousTotal) {
+      await this.notifications.create({
+        userId: targetUserId,
+        kind: 'TIER_UP',
+        title: 'עליה בדרגה',
+        body: `הדרגה החדשה שלך: ${newTier}`,
+        payload: { businessId, tier: newTier },
+      });
+    }
+
     return {
       totalPoints: updated.totalPoints,
-      tier: tierFor(updated.totalPoints).id,
+      tier: newTier,
     };
   }
 
@@ -93,6 +121,5 @@ export class PointsService {
     };
   }
 
-  // Re-exported so other layers don't import contracts directly.
   static tiers = TIERS;
 }
