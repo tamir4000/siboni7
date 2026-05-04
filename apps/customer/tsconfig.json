@@ -1,0 +1,14 @@
+{
+  "extends": "@siboni7/config/tsconfig.expo.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@siboni7/contracts": ["../../packages/contracts/src"],
+      "@siboni7/contracts/*": ["../../packages/contracts/src/*"],
+      "@siboni7/ui": ["../../packages/ui/src"],
+      "@siboni7/ui/*": ["../../packages/ui/src/*"]
+    }
+  },
+  "include": ["app/**/*", "src/**/*", "*.ts", "*.tsx"]
+}

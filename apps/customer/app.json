@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "ShaysiBoni7",
+    "slug": "siboni7-customer",
+    "scheme": "siboni7customer",
+    "version": "0.0.1",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": false,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.siboni7.customer",
+      "infoPlist": {
+        "NSCameraUsageDescription": "סריקת קוד QR להצטרפות למועדון בית עסק",
+        "CFBundleAllowMixedLocalizations": true
+      }
+    },
+    "android": {
+      "package": "com.siboni7.customer",
+      "permissions": ["CAMERA"]
+    },
+    "plugins": ["expo-router", "expo-font"],
+    "extra": {
+      "apiBaseUrl": "http://localhost:3000/api"
+    },
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

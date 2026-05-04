@@ -1,0 +1,56 @@
+{
+  "common": {
+    "appName": "ShaysiBoni7 Business",
+    "continue": "המשך",
+    "back": "חזור",
+    "save": "שמור",
+    "loading": "טוען...",
+    "error": "אירעה שגיאה",
+    "retry": "נסה שוב"
+  },
+  "onboarding": {
+    "welcome": "ברוכים הבאים לניהול העסק",
+    "tagline": "מועדון לקוחות בקצה האצבעות"
+  },
+  "auth": {
+    "loginTitle": "כניסה",
+    "registerTitle": "יצירת חשבון עסקי",
+    "emailLabel": "אימייל",
+    "phoneLabel": "טלפון",
+    "passwordLabel": "סיסמה",
+    "ownerNameLabel": "שם בעל העסק",
+    "businessNameLabel": "שם בית העסק",
+    "step1": "פרטים בסיסיים",
+    "step2": "פרטי העסק",
+    "step3": "אישור",
+    "loginCta": "כניסה",
+    "registerCta": "צור חשבון",
+    "switchToRegister": "אין לכם חשבון? להרשמה",
+    "switchToLogin": "כבר יש לכם חשבון? לכניסה"
+  },
+  "dashboard": {
+    "title": "לוח בקרה",
+    "members": "חברים",
+    "todayPoints": "נקודות היום",
+    "totalPoints": "סך נקודות",
+    "qrCta": "קוד הצטרפות (QR)",
+    "membersCta": "ניהול חברים"
+  },
+  "qr": {
+    "title": "קוד QR להצטרפות",
+    "instruction": "הציגו ללקוחות לסריקה והצטרפות מיידית למועדון"
+  },
+  "members": {
+    "title": "חברי המועדון",
+    "empty": "עוד אין חברים. הציגו את קוד ה-QR ללקוחות.",
+    "tier": "דרגה"
+  },
+  "memberDetail": {
+    "title": "פרטי חבר",
+    "balance": "יתרת נקודות",
+    "awardPoints": "הוספת נקודות",
+    "deductPoints": "הורדת נקודות",
+    "reasonLabel": "סיבה (לא חובה)",
+    "submit": "שמור"
+  }
+}

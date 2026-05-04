@@ -1,0 +1,74 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  OWNER
+}
+
+model User {
+  id              String       @id @default(cuid())
+  email           String       @unique
+  phone           String?      @unique
+  passwordHash    String
+  displayName     String
+  avatarUrl       String?
+  role            Role         @default(CUSTOMER)
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  ownedBusinesses Business[]   @relation("BusinessOwner")
+  memberships     Membership[]
+  pointEvents     PointEvent[]
+}
+
+model Business {
+  id          String       @id @default(cuid())
+  name        String
+  ownerId     String
+  joinPayload String       @unique
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  owner       User         @relation("BusinessOwner", fields: [ownerId], references: [id])
+  members     Membership[]
+  pointEvents PointEvent[]
+
+  @@index([ownerId])
+}
+
+model Membership {
+  id          String   @id @default(cuid())
+  userId      String
+  businessId  String
+  joinedAt    DateTime @default(now())
+  totalPoints Int      @default(0)
+
+  user     User     @relation(fields: [userId], references: [id])
+  business Business @relation(fields: [businessId], references: [id])
+
+  @@unique([userId, businessId])
+  @@index([businessId])
+}
+
+model PointEvent {
+  id         String   @id @default(cuid())
+  userId     String
+  businessId String
+  delta      Int
+  reason     String?
+  createdBy  String
+  createdAt  DateTime @default(now())
+
+  user     User     @relation(fields: [userId], references: [id])
+  business Business @relation(fields: [businessId], references: [id])
+
+  @@index([userId, businessId])
+  @@index([businessId, createdAt])
+}

@@ -1,0 +1,8 @@
+{
+  "extends": "@siboni7/config/tsconfig.expo.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src"
+  },
+  "include": ["src/**/*"]
+}

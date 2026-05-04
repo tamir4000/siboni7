@@ -1,0 +1,29 @@
+node_modules
+.pnpm-store
+dist
+build
+coverage
+.turbo
+.next
+.expo
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# Generated emit artifacts that occasionally land alongside .ts sources
+# in shared TS packages (path-mapped, no build step in dev).
+packages/*/src/**/*.js
+packages/*/src/**/*.js.map
+packages/*/src/**/*.d.ts
+packages/*/src/**/*.d.ts.map
+packages/*/*.tsbuildinfo
+
+# Prisma
+apps/api/prisma/migrations/.tmp
+apps/api/src/generated/
+
+# Editor
+.vscode
+.idea

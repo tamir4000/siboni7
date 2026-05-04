@@ -1,0 +1,12 @@
+{
+  "extends": "@siboni7/config/tsconfig.node.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "baseUrl": ".",
+    "paths": {
+      "@siboni7/contracts": ["../../packages/contracts/src"],
+      "@siboni7/contracts/*": ["../../packages/contracts/src/*"]
+    }
+  },
+  "include": ["src/**/*", "test/**/*"]
+}

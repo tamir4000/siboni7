@@ -1,0 +1,52 @@
+{
+  "common": {
+    "appName": "ShaysiBoni7",
+    "continue": "המשך",
+    "back": "חזור",
+    "save": "שמור",
+    "cancel": "ביטול",
+    "loading": "טוען...",
+    "error": "אירעה שגיאה",
+    "retry": "נסה שוב"
+  },
+  "onboarding": {
+    "welcome": "ברוכים הבאים ל-ShaysiBoni7",
+    "tagline": "המועדון של הקהילה שלכם",
+    "ctaLogin": "כניסה",
+    "ctaRegister": "הרשמה"
+  },
+  "auth": {
+    "loginTitle": "כניסה לחשבון",
+    "registerTitle": "יצירת חשבון",
+    "emailLabel": "אימייל",
+    "phoneLabel": "טלפון",
+    "passwordLabel": "סיסמה",
+    "displayNameLabel": "שם מלא",
+    "loginCta": "כניסה",
+    "registerCta": "הרשמה",
+    "switchToRegister": "אין לכם חשבון? להרשמה",
+    "switchToLogin": "כבר יש לכם חשבון? לכניסה"
+  },
+  "home": {
+    "greeting": "שלום",
+    "totalPoints": "סך כל הנקודות",
+    "myTier": "הדרגה שלי",
+    "nextTier": "לדרגה הבאה",
+    "myClubs": "המועדונים שלי",
+    "noClubs": "עוד לא הצטרפת לאף מועדון",
+    "scanCta": "סריקת QR להצטרפות"
+  },
+  "scan": {
+    "title": "סריקת קוד QR",
+    "instruction": "הצמידו את המצלמה לקוד שמופיע בבית העסק",
+    "permissionDenied": "נדרשת הרשאה למצלמה כדי לסרוק קוד",
+    "openSettings": "פתח הגדרות",
+    "manualEntry": "הזנת קוד ידנית"
+  },
+  "club": {
+    "myPoints": "הנקודות שלי כאן",
+    "tier": "דרגה",
+    "recentActivity": "פעילות אחרונה",
+    "empty": "אין פעילות עדיין"
+  }
+}
